@@ -26,7 +26,7 @@ export const MessageScreen = ({ title, subtitle, bgImage, QRcode, showtitle}) =>
         <Box
           component="img"
           src={showtitle}
-          alt="QR code"
+          alt="Intelligence not Included"
           sx={{
             display: 'flex',
             justifyContent: 'center',
