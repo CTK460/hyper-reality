@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Box } from '@mui/material'
 
-export const VideoBackground = ({ videoUrl, dimmed = false, sound = false, onSoundBlocked }) => {
+export const VideoBackground = ({ videoUrl, dimmed = false, sound = false, loop = false, onSoundBlocked }) => {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -28,6 +28,7 @@ export const VideoBackground = ({ videoUrl, dimmed = false, sound = false, onSou
         key={videoUrl}
         src={videoUrl}
         autoPlay
+        loop={loop}
         playsInline
         preload="auto"
         disablePictureInPicture

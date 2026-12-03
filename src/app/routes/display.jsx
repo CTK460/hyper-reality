@@ -8,6 +8,8 @@ import { VideoBackground } from '../../features/results/components/video-backgro
 import { ResultsBoard } from '../../features/results/components/results-board.jsx'
 import { MessageScreen } from '../../features/results/components/message-screen.jsx'
 import QR from '../../assets/QR.png'
+import bg from '../../assets/background.png'
+import InI from '../../assets/InI.png'
 
 const QUESTION_PHASES = ['question', 'voting', 'results']
 const VIDEO_PHASES = ['idle', 'question', 'voting', 'results', 'video']
@@ -31,7 +33,13 @@ export const DisplayRoute = () => {
 
   return (
     <Box sx={{ position: 'relative', minHeight: '100vh', bgcolor: '#0b0c10' }}>
-      <VideoBackground videoUrl={videoUrl} dimmed={showBoard} sound={soundOn} onSoundBlocked={handleBlocked} />
+      <VideoBackground 
+        videoUrl={videoUrl}
+        dimmed={showBoard}
+        sound={soundOn}
+        loop={state?.current_scene === 3}
+        onSoundBlocked={handleBlocked}
+      />
 
       {blocked && !clicked && (
         <Box sx={{ position: 'fixed', inset: 0, zIndex: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: 'rgba(11,12,16,0.85)' }}>
@@ -44,8 +52,8 @@ export const DisplayRoute = () => {
       {(loading || !state || phase === 'not_started') && (
         <MessageScreen title="Waiting for the session to start" />
       )}
-      {phase === 'ended' && <MessageScreen title="Thanks for taking part!" pulsing={false} />}
-      {phase === 'welcome' && (<MessageScreen title="Welcome!" subtitle="Please Join using the QR code below"  QRcode={QR}/>)}
+      {phase === 'ended' && <MessageScreen title="Thank you for taking part!" bgImage={bg}/>}
+      {phase === 'welcome' && (<MessageScreen title="Welcome to" subtitle="Please Join using the QR code above"  background="" bgImage={bg} QRcode={QR} showtitle={InI}/>)}
       {phase === 'scene_end' && (<MessageScreen title="" subtitle="" />)}
       {phase === 'idle' && !videoUrl && <MessageScreen title="Get ready…" />}
 

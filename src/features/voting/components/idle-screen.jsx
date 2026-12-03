@@ -39,7 +39,7 @@ export const IdleScreen = ({ phase, voterName }) => {
           {copy.sub}
         </Typography>
         <Typography variant="h5" sx={{ maxWidth: 560, fontWeight: 700, color: '#8a8d97', lineHeight: 1.3, pt: 10 }}>
-          IntELLAgence not Available
+          Intelligence not Included
         </Typography>
         <Box component="img" src={robot} alt="" sx={{ width: 150, height: 'auto', mt: 4 }} />
       </Box>
